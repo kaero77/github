@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Deadlock counter-buy</title>
+<meta name="claude:search" content="A Deadlock companion tool: pick enemy heroes and items to get counter-buy suggestions and a team coverage checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+:root{--bg:#e7ebe6;--card:#f7f9f6;--ink:#17261f;--mut:#56685e;--line:#b9c6bd;--w:#a85b12;--v:#3c7a27;--s:#7443a8;--bad:#a92d3c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12201a;--card:#1b2d25;--ink:#e6eee6;--mut:#9db3a6;--line:#355044;--w:#f0a04b;--v:#8fce6d;--s:#c39cf0;--bad:#ff8090;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12201a;--card:#1b2d25;--ink:#e6eee6;--mut:#9db3a6;--line:#355044;--w:#f0a04b;--v:#8fce6d;--s:#c39cf0;--bad:#ff8090;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:16px}
+h1,h2{font-family:Georgia,serif;margin:8px 0}main{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));max-width:1100px;margin:auto}
+.p,.i{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:8px}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:5px;max-width:100%}
+.chip{font-size:13px;margin:4px 4px 0 0}small{color:var(--mut)}.i{border-left:5px solid var(--c)}.Critical{color:var(--bad);font-weight:700}
+</style></head><body><main><section><h1>Deadlock counter-buy</h1><button id="demo">Load sample match</button> <button id="clr">Clear</button><div id="board"></div></section>
+<section><h2>Team coverage</h2><div id="cov"></div><h2>What to buy</h2>
+<select id="tier"><option value="">All costs</option><option value="early">800 to 1,600</option><option value="3200">3,200</option><option value="6400">6,400</option></select>
+<select id="cat"><option value="">All categories</option><option>weapon</option><option>vitality</option><option>spirit</option></select><div id="picks"></div></section></main>
+<script>
+const DB=/*DB*/;
+/*ENGINE*/
+const $=q=>document.querySelector(q),blank=()=>({hero:'',items:[],fed:false});
+let S;const reset=()=>S={me:blank(),allies:[1,2,3,4,5].map(blank),enemies:[1,2,3,4,5,6].map(blank)};reset();
+const list=()=>[S.me,...S.allies,...S.enemies];
+const opts=(a,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+function row(p,n,label){return `<div class="p"><b>${label}</b> <select data-h="${n}">${opts(DB.heroes,'Choose hero').replace(`value="${p.hero}"`,`value="${p.hero}" selected`)}</select> <select data-a="${n}">${opts(DB.items,'Add item')}</select>${n>5?` <label><input type="checkbox" data-f="${n}" ${p.fed?'checked':''}> fed</label>`:''}<div>${p.items.map(id=>`<button class="chip" data-r="${n}:${id}" title="Remove">${DB.items.find(i=>i.id===id).name} ✕</button>`).join('')}</div></div>`}
+function draw(){
+  $('#board').innerHTML='<h2>Enemies</h2>'+S.enemies.map((p,i)=>row(p,i+6,'Enemy '+(i+1))).join('')+'<h2>Your team</h2>'+row(S.me,0,'You')+S.allies.map((p,i)=>row(p,i+1,'Ally '+(i+1))).join('');
+  const r=analyze(DB,S);
+  $('#cov').innerHTML=r.threats.map(t=>{const covered=t.openTeam<=.45||t.answered>=3;return `<div class="p"><b>${covered?'✅ Covered':t.by.length?'🟡 Partly covered':'❌ Unanswered'}: ${t.name}</b> (${Math.round(t.severity*100)}%)<br><small>From ${t.src.join(', ')||'the team as a whole'}${t.by.length?'. Answered by '+t.by.join(', '):''}</small></div>`}).join('')||'<small>Choose enemy heroes to see their threats.</small>';
+  const tf=$('#tier').value,cf=$('#cat').value,col={weapon:'w',vitality:'v',spirit:'s'};
+  $('#picks').innerHTML=r.picks.filter(x=>(!cf||x.category===cf)&&(!tf||(tf==='early'?x.cost<=1600:x.cost==tf))).slice(0,12).map(x=>`<div class="i" style="--c:var(--${col[x.category]})"><b>${x.name}</b> ${x.cost.toLocaleString('en-US')} souls, ${x.category} <span class="${x.priority}">${x.priority}</span><br>${x.who==='You'?'Best for you':'Best for '+x.who+' to buy'}. Counters ${x.threat.toLowerCase()}: ${x.counters}<br><small>${x.why}</small></div>`).join('')||'<small>Nothing to suggest for this filter.</small>';
+}
+document.onchange=e=>{const d=e.target.dataset,L=list();if(d.h)L[d.h].hero=e.target.value;if(d.a&&e.target.value&&!L[d.a].items.includes(e.target.value))L[d.a].items.push(e.target.value);if(d.f)L[d.f].fed=e.target.checked;draw()};
+document.onclick=e=>{const r=e.target.dataset.r;if(r){const[n,id]=r.split(':'),p=list()[n];p.items=p.items.filter(i=>i!==id);draw()}};
+function demo(){reset();const set=(p,h,i=[],f=false)=>Object.assign(p,{hero:h,items:i,fed:f});
+['abrams','lady_geist','haze','dynamo','lash','infernus'].forEach((h,i)=>set(S.enemies[i],h,i===0?['leech']:[],i===2));
+set(S.me,'wraith');['mo_krill','kelvin','seven','ivy','pocket'].forEach((h,i)=>set(S.allies[i],h,i===0?['healbane']:[]));draw()}
+$('#demo').onclick=demo;$('#clr').onclick=()=>{reset();draw()};demo();
+</script></body></html>

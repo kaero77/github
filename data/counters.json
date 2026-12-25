@@ -1,0 +1,18 @@
+{
+ "schema_version": 1,
+ "data_version": "seed-2026-12-26",
+ "threats": {
+  "heal": "Healing and lifesteal",
+  "spirit": "Spirit burst",
+  "bullet": "Weapon damage",
+  "cc": "Stuns and control",
+  "shield": "Shields and barriers",
+  "mobility": "Mobility and escapes",
+  "tank": "Tankiness"
+ },
+ "weights": {
+  "enemy_item": 0.35,
+  "fed": 1.5,
+  "saturation": 2.0
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "data_version": "seed-2026-12-26",
+ "heroes": [
+  {
+   "id": "abrams",
+   "name": "Abrams",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.8,
+    "spirit": 0.2,
+    "bullet": 0.3,
+    "cc": 0.7,
+    "mobility": 0.3,
+    "tank": 0.8
+   }
+  },
+  {
+   "id": "bebop",
+   "name": "Bebop",
+   "role": "support",
+   "threats": {
+    "spirit": 0.6,
+    "bullet": 0.2,
+    "cc": 0.8,
+    "mobility": 0.2,
+    "tank": 0.4
+   }
+  },
+  {
+   "id": "billy",
+   "name": "Billy",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.5,
+    "spirit": 0.3,
+    "bullet": 0.4,
+    "cc": 0.7,
+    "mobility": 0.4,
+    "tank": 0.7
+   }
+  },
+  {
+   "id": "dynamo",
+   "name": "Dynamo",
+   "role": "support",
+   "threats": {
+    "heal": 0.5,
+    "spirit": 0.4,
+    "cc": 0.9,
+    "mobility": 0.2,
+    "tank": 0.4
+   }
+  },
+  {
+   "id": "grey_talon",
+   "name": "Grey Talon",
+   "role": "carry",
+   "threats": {
+    "spirit": 0.7,
+    "bullet": 0.6,
+    "cc": 0.3,
+    "mobility": 0.3
+   }
+  },
+  {
+   "id": "haze",
+   "name": "Haze",
+   "role": "carry",
+   "threats": {
+    "heal": 0.1,
+    "spirit": 0.1,
+    "bullet": 0.9,
+    "cc": 0.4,
+    "mobility": 0.5
+   }
+  },
+  {
+   "id": "infernus",
+   "name": "Infernus",
+   "role": "carry",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.6,
+    "bullet": 0.7,
+    "cc": 0.3,
+    "mobility": 0.3,
+    "tank": 0.2
+   }
+  },
+  {
+   "id": "ivy",
+   "name": "Ivy",
+   "role": "support",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.3,
+    "bullet": 0.4,
+    "cc": 0.6,
+    "shield": 0.3,
+    "mobility": 0.6,
+    "tank": 0.2
+   }
+  },
+  {
+   "id": "kelvin",
+   "name": "Kelvin",
+   "role": "support",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.4,
+    "bullet": 0.1,
+    "cc": 0.5,
+    "shield": 0.4,
+    "mobility": 0.5,
+    "tank": 0.7
+   }
+  },
+  {
+   "id": "lady_geist",
+   "name": "Lady Geist",
+   "role": "caster",
+   "threats": {
+    "heal": 0.7,
+    "spirit": 0.8,
+    "bullet": 0.2,
+    "cc": 0.1,
+    "tank": 0.4
+   }
+  },
+  {
+   "id": "lash",
+   "name": "Lash",
+   "role": "caster",
+   "threats": {
+    "spirit": 0.7,
+    "bullet": 0.1,
+    "cc": 0.7,
+    "mobility": 0.9,
+    "tank": 0.3
+   }
+  },
+  {
+   "id": "mcginnis",
+   "name": "McGinnis",
+   "role": "support",
+   "threats": {
+    "heal": 0.5,
+    "spirit": 0.3,
+    "bullet": 0.7,
+    "cc": 0.4,
+    "tank": 0.3
+   }
+  },
+  {
+   "id": "mina",
+   "name": "Mina",
+   "role": "caster",
+   "threats": {
+    "heal": 0.5,
+    "spirit": 0.8,
+    "bullet": 0.2,
+    "cc": 0.2,
+    "mobility": 0.7
+   }
+  },
+  {
+   "id": "mo_krill",
+   "name": "Mo & Krill",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.8,
+    "spirit": 0.3,
+    "bullet": 0.2,
+    "cc": 0.7,
+    "mobility": 0.4,
+    "tank": 0.8
+   }
+  },
+  {
+   "id": "paradox",
+   "name": "Paradox",
+   "role": "caster",
+   "threats": {
+    "spirit": 0.5,
+    "bullet": 0.5,
+    "cc": 0.6,
+    "mobility": 0.4
+   }
+  },
+  {
+   "id": "pocket",
+   "name": "Pocket",
+   "role": "caster",
+   "threats": {
+    "spirit": 0.9,
+    "cc": 0.1,
+    "mobility": 0.8
+   }
+  },
+  {
+   "id": "seven",
+   "name": "Seven",
+   "role": "carry",
+   "threats": {
+    "spirit": 0.8,
+    "bullet": 0.5,
+    "cc": 0.5,
+    "mobility": 0.3,
+    "tank": 0.2
+   }
+  },
+  {
+   "id": "shiv",
+   "name": "Shiv",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.5,
+    "bullet": 0.4,
+    "mobility": 0.7,
+    "tank": 0.7
+   }
+  },
+  {
+   "id": "vindicta",
+   "name": "Vindicta",
+   "role": "carry",
+   "threats": {
+    "spirit": 0.4,
+    "bullet": 0.9,
+    "cc": 0.2,
+    "mobility": 0.7
+   }
+  },
+  {
+   "id": "viscous",
+   "name": "Viscous",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.4,
+    "spirit": 0.5,
+    "bullet": 0.1,
+    "cc": 0.6,
+    "shield": 0.3,
+    "mobility": 0.5,
+    "tank": 0.8
+   }
+  },
+  {
+   "id": "warden",
+   "name": "Warden",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.4,
+    "bullet": 0.6,
+    "cc": 0.6,
+    "shield": 0.4,
+    "mobility": 0.3,
+    "tank": 0.6
+   }
+  },
+  {
+   "id": "wraith",
+   "name": "Wraith",
+   "role": "carry",
+   "threats": {
+    "spirit": 0.4,
+    "bullet": 0.8,
+    "cc": 0.5,
+    "mobility": 0.5
+   }
+  },
+  {
+   "id": "yamato",
+   "name": "Yamato",
+   "role": "frontline",
+   "threats": {
+    "heal": 0.6,
+    "spirit": 0.6,
+    "bullet": 0.4,
+    "cc": 0.4,
+    "mobility": 0.7,
+    "tank": 0.6
+   }
+  }
+ ]
+}
