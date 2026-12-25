@@ -63,5 +63,5 @@ for n,cat,c,tg in [("Leech","vitality",6400,{"heal":.6}),("Siphon Bullets","vita
 def dump(f,d): json.dump(d,open("data/"+f,"w"),indent=1)
 v={"schema_version":1,"data_version":"seed-2026-12-26"}
 dump("heroes.json",{**v,"heroes":heroes}); dump("items.json",{**v,"items":items})
-dump("counters.json",{**v,"threats":{"heal":"Healing and lifesteal","spirit":"Spirit burst","bullet":"Weapon damage","cc":"Stuns and control","shield":"Shields and barriers","mobility":"Mobility and escapes","tank":"Tankiness"},"weights":{"enemy_item":0.35,"fed":1.5,"saturation":2.0}})
+dump("counters.json",{**v,"threats":{"heal":"Healing and lifesteal","spirit":"Spirit burst","bullet":"Weapon damage","cc":"Stuns and control","shield":"Shields and barriers","mobility":"Mobility and escapes","tank":"Tankiness"},"weights":{"enemy_item":0.35,"fed":1.5,"saturation":3.5}})
 dump("patch_metadata.json",{**v,"game_build":None,"source_url":None,"applied_at":None,"history":[],"notes":"Hand-written seed. Ratings are judgement calls; costs unverified. Christmas Broker items excluded."})

@@ -23,9 +23,9 @@ flowchart LR
 - patch_metadata.json: `{data_version,game_build,source_url,applied_at,history:[[change]],notes}`
 
 ## Scoring
-- severity = min(1, sum(hero rating x 1.5 if fed + 0.35 x enemy item tag) / 2)
+- severity = min(1, sum(hero rating x 1.5 if fed + 0.35 x enemy item tag) / 3.5)
 - open = product of (1 - effect) over owned counters. Team debuffs count from anyone; self defences only for their owner.
-- score = sum of severity x effect x open (x 0.5 if nobody on your team suits it)
+- score = sum of severity x effect x open (x 0.5 if nobody on your team suits it, x 0.8 for 6,400 items)
 - Largest single part: >= 0.40 Critical, >= 0.15 Situational, else Luxury
 - Team items go to you if your role fits, otherwise the first ally who fits.
 

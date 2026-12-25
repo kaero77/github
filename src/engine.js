@@ -34,7 +34,7 @@ function analyze(db,s){
       else {fit=.4;}
     }
     if(it.scope==='self'&&fit<1)continue;
-    score*=fit;
+    score*=fit*(it.cost>=6400?.8:1);
     const priority=bestPart>=.4?'Critical':bestPart>=.15?'Situational':'Luxury';
     picks.push({...it,score,priority,who,counters:best.src.join(', ')||best.name,threat:best.name,threatId:best.id});
   }

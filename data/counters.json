@@ -13,6 +13,6 @@
  "weights": {
   "enemy_item": 0.35,
   "fed": 1.5,
-  "saturation": 2.0
+  "saturation": 3.5
  }
 }
